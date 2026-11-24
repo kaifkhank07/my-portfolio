@@ -44,15 +44,21 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# Temporary: Client Management & Google Forms Review Integration (do not push yet)
+# Temporary: Client Management & Review Options Integration (do not push yet)
 .env.example
-CLIENT_REVIEW_INTEGRATION_README.md
+docs/
 scripts/
+CLIENT_REVIEW_INTEGRATION_README.md
+GOOGLE_FORMS_REVIEW_INTEGRATION.md
+PORTFOLIO_DIRECT_REVIEW_INTEGRATION.md
+TWO_FIELD_REVIEW_IMPLEMENTATION_PLAN.md
 src/lib/models/Client.ts
 src/lib/constants/googleForm.ts
 src/components/Admin/InvitationModal.tsx
 src/app/api/clients/
+src/app/api/reviews/
 src/app/api/webhooks/
 src/app/admin/clients/
+src/app/review/
 uploads/clients/
 

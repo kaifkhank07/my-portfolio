@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/Admin/Table";
 import { Button } from "@/components/Admin/Button";
 import { Input, Textarea, Select } from "@/components/Admin/Input";
@@ -215,38 +216,132 @@ export default function ProjectsAdmin() {
         </Button>
       </div>
 
-      <Table>
-        <TableHead>
-          <TableHeader>Title</TableHeader>
-          <TableHeader>Category</TableHeader>
-          <TableHeader>Slug</TableHeader>
-          <TableHeader>onHome</TableHeader>
-          <TableHeader>Status</TableHeader>
-          <TableHeader>Actions</TableHeader>
-        </TableHead>
-        <TableBody>
-          {projects.map((p) => (
-            <TableRow key={p._id}>
-              <TableCell className="font-semibold">{p.title}</TableCell>
-              <TableCell>{p.category}</TableCell>
-              <TableCell>{p.slug}</TableCell>
-              <TableCell>{p.showOnHome ? "Yes" : "No"}</TableCell>
-              <TableCell>{p.visibility ? "Visible" : "Hidden"}</TableCell>
-              <TableCell>
-                <div className="flex gap-2">
-                  <button onClick={() => handleOpenModal(p)} className="p-2 text-blue-600 hover:bg-blue-50 rounded cursor-pointer"><Pencil size={18} /></button>
-                  <button onClick={() => triggerDelete(p._id)} className="p-2 text-red-600 hover:bg-red-50 rounded cursor-pointer"><Trash2 size={18} /></button>
-                </div>
-              </TableCell>
-            </TableRow>
-          ))}
-          {projects.length === 0 && (
-            <TableRow>
-              <TableCell colSpan={6} className="text-center py-8 text-zinc-500">No projects found.</TableCell>
-            </TableRow>
-          )}
-        </TableBody>
-      </Table>
+      <div className="w-full">
+        <Table className="min-w-[850px]">
+          <TableHead>
+            <TableHeader className="w-[30%]">Project</TableHeader>
+            <TableHeader className="w-[18%]">Category</TableHeader>
+            <TableHeader className="w-[20%]">Slug</TableHeader>
+            <TableHeader className="w-[12%] text-center">Home</TableHeader>
+            <TableHeader className="w-[12%] text-center">Status</TableHeader>
+            <TableHeader className="w-[8%] text-right">Actions</TableHeader>
+          </TableHead>
+          <TableBody>
+            {projects.map((p) => (
+              <TableRow key={p._id}>
+                {/* Project Title & Image & Role */}
+                <TableCell className="max-w-[280px]">
+                  <div className="flex items-center gap-3">
+                    {p.images && p.images[0] ? (
+                      <div className="w-10 h-10 rounded-lg overflow-hidden bg-zinc-100 flex-shrink-0 border border-zinc-200">
+                        <Image
+                          src={p.images[0]}
+                          alt={p.title}
+                          width={40}
+                          height={40}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                    ) : (
+                      <div className="w-10 h-10 rounded-lg bg-zinc-100 flex-shrink-0 flex items-center justify-center text-xs font-bold text-zinc-500 border border-zinc-200">
+                        {p.title?.charAt(0).toUpperCase() || "P"}
+                      </div>
+                    )}
+                    <div className="min-w-0 flex-1">
+                      <span
+                        className="block truncate font-semibold text-sm text-zinc-900"
+                        title={p.title}
+                      >
+                        {p.title}
+                      </span>
+                      {p.myRole && (
+                        <span
+                          className="block truncate text-xs text-zinc-500 font-normal"
+                          title={p.myRole}
+                        >
+                          {p.myRole}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                </TableCell>
+
+                {/* Category */}
+                <TableCell>
+                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-zinc-100 text-zinc-800 border border-zinc-200">
+                    {p.category}
+                  </span>
+                </TableCell>
+
+                {/* Slug */}
+                <TableCell className="max-w-[180px]">
+                  <code
+                    className="text-xs font-mono bg-zinc-50 text-zinc-600 px-2 py-0.5 rounded border border-zinc-200 block truncate"
+                    title={p.slug}
+                  >
+                    {p.slug}
+                  </code>
+                </TableCell>
+
+                {/* Show on Home */}
+                <TableCell className="text-center">
+                  {p.showOnHome ? (
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                      Yes
+                    </span>
+                  ) : (
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-zinc-100 text-zinc-500">
+                      No
+                    </span>
+                  )}
+                </TableCell>
+
+                {/* Visibility Status */}
+                <TableCell className="text-center">
+                  {p.visibility ? (
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                      Visible
+                    </span>
+                  ) : (
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-zinc-100 text-zinc-600 border border-zinc-200">
+                      <span className="w-1.5 h-1.5 rounded-full bg-zinc-400" />
+                      Hidden
+                    </span>
+                  )}
+                </TableCell>
+
+                {/* Actions */}
+                <TableCell className="text-right">
+                  <div className="flex items-center justify-end gap-1.5">
+                    <button
+                      onClick={() => handleOpenModal(p)}
+                      className="p-2 text-zinc-600 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors cursor-pointer"
+                      title="Edit Project"
+                    >
+                      <Pencil size={16} />
+                    </button>
+                    <button
+                      onClick={() => triggerDelete(p._id)}
+                      className="p-2 text-zinc-600 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors cursor-pointer"
+                      title="Delete Project"
+                    >
+                      <Trash2 size={16} />
+                    </button>
+                  </div>
+                </TableCell>
+              </TableRow>
+            ))}
+            {projects.length === 0 && (
+              <TableRow>
+                <TableCell colSpan={6} className="text-center py-8 text-zinc-500">
+                  No projects found.
+                </TableCell>
+              </TableRow>
+            )}
+          </TableBody>
+        </Table>
+      </div>
 
       <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} title={editingId ? "Edit Project" : "New Project"}>
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -324,7 +419,7 @@ export default function ProjectsAdmin() {
                 <ImageUpload
                   key={idx}
                   currentImage={img}
-                  onUploadSuccess={() => {}}
+                  onUploadSuccess={() => { }}
                   onRemove={() => removeImage(idx)}
                   uploadFolder="projects"
                 />
