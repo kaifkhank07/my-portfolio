@@ -28,7 +28,8 @@ export default function ProjectCard({
         alt={title}
         fill
         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-        className="object-cover grayscale-0 brightness-100 contrast-100 lg:grayscale lg:brightness-90 lg:contrast-110 transition-all duration-700 lg:duration-1000 ease-[cubic-bezier(0.77,0,0.175,1)] lg:group-hover:grayscale-0 lg:group-hover:brightness-100 lg:group-hover:contrast-100 lg:group-hover:scale-105"
+        // className="object-cover grayscale-0 brightness-100 contrast-100 lg:grayscale lg:brightness-90 lg:contrast-110 transition-all duration-700 lg:duration-1000 ease-[cubic-bezier(0.77,0,0.175,1)] lg:group-hover:grayscale-0 lg:group-hover:brightness-100 lg:group-hover:contrast-100 lg:group-hover:scale-105"
+        className="object-cover brightness-100 contrast-100 transition-all duration-700 lg:duration-1000 ease-[cubic-bezier(0.77,0,0.175,1)] lg:group-hover:scale-105"
       />
 
       {/* Overlay */}

@@ -44,6 +44,9 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# Project images
+public/assets/Images/project/*
+
 # Temporary: Client Management & Review Options Integration (do not push yet)
 .env.example
 docs/

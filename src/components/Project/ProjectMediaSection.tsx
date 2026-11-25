@@ -33,7 +33,8 @@ export default function ProjectMediaSection({ images }: ProjectMediaSectionProps
             alt="Project Showcase Main"
             fill
             sizes="(max-width: 1024px) 100vw, 1450px"
-            className="object-cover grayscale-0 brightness-100 contrast-100 lg:grayscale lg:brightness-95 lg:contrast-105 transition-all duration-700 lg:duration-1000 ease-[cubic-bezier(0.77,0,0.175,1)] lg:group-hover:grayscale-0 lg:group-hover:brightness-100 lg:group-hover:contrast-100 lg:group-hover:scale-105"
+            // className="object-cover grayscale-0 brightness-100 contrast-100 lg:grayscale lg:brightness-95 lg:contrast-105 transition-all duration-700 lg:duration-1000 ease-[cubic-bezier(0.77,0,0.175,1)] lg:group-hover:grayscale-0 lg:group-hover:brightness-100 lg:group-hover:contrast-100 lg:group-hover:scale-105"
+            className="object-cover brightness-100 contrast-100 transition-all duration-700 lg:duration-1000 ease-[cubic-bezier(0.77,0,0.175,1)] lg:group-hover:scale-105"
           />
         </motion.div>
 
@@ -53,7 +54,8 @@ export default function ProjectMediaSection({ images }: ProjectMediaSectionProps
                   alt="Project Showcase Detail 1"
                   fill
                   sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover grayscale-0 brightness-100 contrast-100 lg:grayscale lg:brightness-95 lg:contrast-105 transition-all duration-700 lg:duration-1000 ease-[cubic-bezier(0.77,0,0.175,1)] lg:group-hover:grayscale-0 lg:group-hover:brightness-100 lg:group-hover:contrast-100 lg:group-hover:scale-105"
+                  // className="object-cover grayscale-0 brightness-100 contrast-100 lg:grayscale lg:brightness-95 lg:contrast-105 transition-all duration-700 lg:duration-1000 ease-[cubic-bezier(0.77,0,0.175,1)] lg:group-hover:grayscale-0 lg:group-hover:brightness-100 lg:group-hover:contrast-100 lg:group-hover:scale-105"
+                  className="object-cover brightness-100 contrast-100 transition-all duration-700 lg:duration-1000 ease-[cubic-bezier(0.77,0,0.175,1)] lg:group-hover:scale-105"
                 />
               </motion.div>
             )}
@@ -82,7 +84,7 @@ export default function ProjectMediaSection({ images }: ProjectMediaSectionProps
         )}
 
         {/* 4th Image: Additional Showcase Feature Image */}
-        {fourthImage && (
+        {/* {fourthImage && (
           <motion.div
             initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -101,7 +103,7 @@ export default function ProjectMediaSection({ images }: ProjectMediaSectionProps
               className="object-cover grayscale-0 brightness-100 contrast-100 lg:grayscale lg:brightness-95 lg:contrast-105 transition-all duration-700 lg:duration-1000 ease-[cubic-bezier(0.77,0,0.175,1)] lg:group-hover:grayscale-0 lg:group-hover:brightness-100 lg:group-hover:contrast-100 lg:group-hover:scale-105"
             />
           </motion.div>
-        )}
+        )} */}
       </div>
     </section>
   );
